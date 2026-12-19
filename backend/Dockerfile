@@ -13,6 +13,6 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /var/www/html
 
 # Start Laravel development server
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
 
 EXPOSE 8000
