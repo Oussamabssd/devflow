@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\OrganizationMemberController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,4 +20,25 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy']);
+
+    Route::post('/organizations', [OrganizationController::class, 'store']);
+    Route::get('/organizations', [OrganizationController::class, 'index']);
+    Route::get(
+        '/organizations/{organization}/members',
+        [OrganizationMemberController::class, 'index']
+    );
+    Route::post(
+        '/organizations/{organization}/members',
+        [OrganizationMemberController::class, 'store']
+    );
+
+    Route::patch(
+        '/organizations/{organization}/members/{user}',
+        [OrganizationMemberController::class, 'update']
+    );
+
+    Route::delete(
+        '/organizations/{organization}/members/{user}',
+        [OrganizationMemberController::class, 'destroy']
+    );
 });
